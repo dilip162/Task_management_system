@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TaskController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,3 +19,16 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// ------- Routes --------
+
+// Route::middleware(['role:super-admin'])->group(function(){
+//     Route::get('/admin-panel', function(){
+//         return 'Super Admin panel';
+//     });
+// });
+
+
+Route::middleware(['auth'])->group(function(){
+    Route::resource('tasks', TaskController::class);
+});
