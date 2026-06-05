@@ -141,9 +141,31 @@
             Apply Filters
         </button>
 
+        <a
+            href="{{ route('tasks.index') }}"
+            class="bg-gray-500 text-white px-4 py-2 rounded"
+        >
+            Clear Filters
+        </a>
+
     </div>
 
     </form>
+
+    @if(
+        request('search') ||
+        request('status') ||
+        request('priority') ||
+        request('assigned_to')
+    )
+
+    <div class="bg-blue-100 p-3 rounded mb-4">
+
+        Active Filters Applied
+
+    </div>
+
+    @endif
 
         <table class="w-full border">
 
@@ -152,7 +174,7 @@
                 <tr>
                     <th class="border p-2">Title</th>
                     <th class="border p-2">Priority</th>
-                    <th class="border p-2">Status</th>
+                    <th class="border p-2 ">Status</th>
                     <th class="border p-2">Created By</th>
                     <th class="border p-2">Assigned To</th>
                     <th class="border p-2">Due Date</th>
@@ -175,9 +197,10 @@
                             {{ ucfirst($task->priority) }}
                         </td>
 
-                        <td class="border p-2">
-                            {{ ucfirst($task->status) }}
+                        <td class="border p-2 {{ $task->status_color }}">
+                            {{ ucfirst(str_replace('_', ' ', $task->status)) }}
                         </td>
+
 
                         <td class="border p-2">
                             {{ $task->creator->name }}
@@ -187,8 +210,8 @@
                             {{ $task->assignedUser?->name ?? 'Not Assigned' }}
                         </td>
 
-                        <td class="border p-2">
-                            {{$task->due_date}}
+                       <td>
+                            {{ $task->due_date?->format('d F Y') ?? 'NO DATE FOUND' }}
                         </td>
 
                         <td class="border p-2 flex gap-2">
@@ -199,29 +222,32 @@
                             >
                                 View
                             </a>
-
+                            @can('update', $task)
                             <a
                                 href="{{ route('tasks.edit', $task->id) }}"
                                 class="bg-yellow-500 text-white px-2 py-1 rounded"
                             >
                                 Edit
                             </a>
-
-                            <form
-                                action="{{ route('tasks.destroy', $task->id) }}"
-                                method="POST"
-                            >
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button
-                                    class="bg-red-500 text-white px-2 py-1 rounded"
+                            @endcan
+                            
+                            @can('delete', $task)
+                                <form
+                                    action="{{ route('tasks.destroy', $task->id) }}"
+                                    method="POST"
                                 >
-                                    Delete
-                                </button>
 
-                            </form>
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        class="bg-red-500 text-white px-2 py-1 rounded"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+                            @endcan
 
                         </td>
 

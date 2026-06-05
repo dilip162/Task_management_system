@@ -86,7 +86,9 @@ class TaskController extends Controller
      */
     public function edit(Task $task)
     {
-        return view('tasks.edit', compact('task'));
+        $this->authorize('update', $task);
+        $users = User::all();
+        return view('tasks.edit', compact('task', 'users'));
     }
 
     /**
@@ -94,6 +96,7 @@ class TaskController extends Controller
      */
     public function update(UpdateTaskRequest $request, Task $task)
     {
+        $this->authorize('update', $task);
         $task->update([
 
             'title' => $request->title,
@@ -118,6 +121,8 @@ class TaskController extends Controller
      */
     public function destroy(Task $task)
     {
+        $this->authorize('delete', $task);
+
         $task->delete();
 
         return redirect()

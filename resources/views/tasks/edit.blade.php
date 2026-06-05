@@ -87,10 +87,21 @@
                 </select>
             </div>
 
+             <div class="mb-4">
+                <label>Due Date</label>
+
+                <input
+                    type="date"
+                    name="due_date"
+                    class="border p-2 w-full"
+                    value="{{ old('due_date', $task->due_date?->format('Y-m-d')) }}"
+                >
+            </div>
+
             <button
                 class="bg-blue-500 text-white px-4 py-2 rounded"
             >
-                Create Task
+                Update Task
             </button>
 
         </form>

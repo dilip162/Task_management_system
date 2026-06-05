@@ -32,4 +32,64 @@
 
     </div>
 
+    <!-- ----------- Comments ------------- -->
+
+    <h2 class="text-xl font-bold mt-8 mb-4">Comments</h2>
+
+    @forelse($task->comments()->latest()->get() as $comment)
+
+        <div class="border p-4 rounded mb-3">
+
+            <div class="font-bold">
+                {{ $comment->user->name }}
+            </div>
+
+            <div class="text-sm text-gray-500">
+                {{ $comment->created_at->diffForHumans() }}
+            </div>
+
+            <p class="mt-2">
+                {{ $comment->comments }}
+            </p>
+
+        </div>
+
+        @empty
+
+        <p>No comments yet.</p>
+
+    @endforelse
+
+    <!-- -------- Comments add form -------- -->
+
+    <form
+    method="POST"
+    action="{{ route('comments.store', $task) }}"
+>
+
+    @csrf
+
+    <textarea
+        name="comment"
+        rows="4"
+        class="border p-2 w-full rounded"
+        placeholder="Write comment..."
+    ></textarea>
+
+    @error('comment')
+
+        <p class="text-red-500">
+            {{ $message }}
+        </p>
+
+    @enderror
+
+    <button
+        type="submit"
+        class="bg-blue-500 text-white px-4 py-2 rounded mt-3"
+    >
+        Add Comment
+    </button>
+
+</form>
 </x-app-layout>

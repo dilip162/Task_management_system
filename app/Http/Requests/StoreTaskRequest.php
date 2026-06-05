@@ -31,7 +31,7 @@ class StoreTaskRequest extends FormRequest
 
             'status' => 'required|in:pending,in_progress,approved,rejected,completed',
 
-            'due_date' => 'nullable|date',
+            'due_date' => 'nullable',
 
             'assigned_to' => 'nullable|exists:users,id',
         ];
