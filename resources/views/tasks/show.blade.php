@@ -2,9 +2,12 @@
 
     <div class="max-w-4xl mx-auto py-10">
 
-        <h1 class="text-3xl font-bold mb-6">
-            {{ $task->title }}
-        </h1>
+        <div class="flex justify-between items-center">
+            <h1 class="text-3xl font-bold mb-6">
+                {{ $task->title }}
+            </h1>
+            <a href="{{route('tasks.index')}}" class ="p-2 rounded bg-blue-400 text-white ">Back</a>
+        </div>
 
         <div class="space-y-4">
 
@@ -56,13 +59,13 @@
 
         @empty
 
-        <p>No comments yet.</p>
+        <p class="text-gray-400">No comments yet.</p>
 
     @endforelse
 
     <!-- -------- Comments add form -------- -->
 
-    <form
+    <form class="p-4"
     method="POST"
     action="{{ route('comments.store', $task) }}"
 >
@@ -71,7 +74,7 @@
 
     <textarea
         name="comment"
-        rows="4"
+        rows="2"
         class="border p-2 w-full rounded"
         placeholder="Write comment..."
     ></textarea>

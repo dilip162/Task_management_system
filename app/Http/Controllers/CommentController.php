@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\Comment;
+use App\Notifications\TaskCommentNotification;
 
 class CommentController extends Controller
 {
@@ -13,10 +14,20 @@ class CommentController extends Controller
             'comment'=>'required|string|max:1000'
         ]);
 
-        $task->comments()->create([
+        $comment = $task->comments()->create([
             'comments' => $request->comment,
             'user_id' => auth()->id(),
         ]);
+
+        if ($task->creator->id !== auth()->id()) {
+
+            $task->creator->notify(
+                new TaskCommentNotification($comment)
+            );
+
+        } 
+        
+        
 
         return back()
                     ->with('success', 'comment added');

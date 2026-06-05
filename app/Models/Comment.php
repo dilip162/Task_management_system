@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Task;
+use App\Models\User;
 
 class Comment extends Model
 {
@@ -13,7 +15,7 @@ class Comment extends Model
     ];
 
     public function task(){
-        $this->belongsTo(Task::class);
+        return $this->belongsTo(Task::class);
     }
 
     public function user(){

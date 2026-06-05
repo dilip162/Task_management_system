@@ -36,3 +36,18 @@ Route::middleware(['auth'])->group(function(){
 
 
 Route::post('/tasks/{task}/comments', [CommentController::class, 'store'])->name('comments.store');
+
+Route::get('/notifications', function () {
+
+    $notifications =
+        auth()->user()
+              ->notifications()
+              ->latest()
+              ->get();
+
+    return view(
+        'notifications.index',
+        compact('notifications')
+    );
+
+})->middleware('auth');
